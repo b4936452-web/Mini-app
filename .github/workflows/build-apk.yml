@@ -3,7 +3,8 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -33,6 +34,9 @@ jobs:
       - name: Build APK
         run: gradle :app:assembleDebug
 
-      - name
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
           name: MiniApp-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
